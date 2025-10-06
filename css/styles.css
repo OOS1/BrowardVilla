@@ -1,0 +1,815 @@
+/* =========================================================
+   Broward Villas – styles.css
+   ========================================================= */
+
+/* -------------------- Design Tokens -------------------- */
+
+/* using root em for sizing*/
+
+:root {
+  /* Colors */
+  --cream: #f8f5ef;
+  --purple: #5c2a72;
+  --lilac: #b690aa;
+  --ink: #2c2c2c;
+  --muted: #6b6b6b;
+  --border: rgba(0, 0, 0, 0.08);
+  --panel-rule: rgba(255, 255, 255, 0.6);
+
+  /* Layout */
+  --radius: 12px;
+  --wrap: 1100px;
+
+  /* Spacing Scale */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 40px;
+  --s-5: 64px;
+  --s-6: 96px;
+}
+
+/* -------------------- Base Styles -------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 16px/1.65 Georgia, "Times New Roman", serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--purple);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+/* -------------------- Layout Utilities -------------------- */
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--s-3);
+}
+
+/* -------------------- Typography -------------------- */
+
+.headline {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.2rem, 3vw + 1rem, 3.2rem);
+  line-height: 1.15;
+  color: var(--purple);
+  text-align: center;
+  margin: var(--s-5) 0 var(--s-3);
+}
+
+.headline--light {
+  color: #fff;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* -------------------- Navigation -------------------- */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cream);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-menu {
+  display: flex;
+  gap: 28px;
+  justify-content: flex-end;
+  list-style: none;
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  font: 600 15px/1 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.nav-menu a {
+  color: var(--ink);
+}
+
+.nav-menu a:hover {
+  color: var(--purple);
+}
+
+/* -------------------- Hero Section -------------------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--s-3);
+  background: url("../images/landing-img.jpg") center/cover no-repeat;
+  color: #fff;
+}
+
+.hero-border {
+  position: relative;
+  width: min(1300px, 90%);  
+  padding: 100px 120px;     
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  outline: 1px solid rgba(255, 255, 255, 0.85);
+  outline-offset: -10px;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* a try at the Corner decorative flourishes might have to create svg for it but not now */
+.hero-border::before,
+.hero-border::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.hero-border::before {
+  top: -3px;
+  left: -3px;
+  border-top: 2px solid rgba(255, 255, 255, 0.9);
+  border-left: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.hero-border::after {
+  right: -3px;
+  bottom: -3px;
+  border-right: 2px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.9);
+}
+
+.hero-content {
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.location {
+  margin: 0 0 30px;
+  font: 600 0.9rem/1.2 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.22em;
+}
+
+.hero-title {
+  margin: 0 0 40px;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(3.5rem, 6vw + 1rem, 6.5rem);  
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  white-space: nowrap;  
+}
+
+.tagline-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 50px;
+  width: 100%;
+}
+
+.line {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  min-width: 120px;
+  max-width: 300px;
+}
+
+.tagline {
+  margin: 0 40px;
+  font-size: clamp(1.3rem, 2vw + 0.8rem, 2rem);
+  white-space: nowrap;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 10px 35px;
+  border: 0;
+  border-radius: 3px;
+  text-decoration: none;
+  background: var(--lilac);
+  opacity: 80%;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.cta-button:hover {
+  filter: brightness(0.95);
+}
+
+@media (max-width: 768px) {
+  .hero-border {
+    width: 95%;
+    padding: 60px 40px;
+  }
+  
+  .hero-title {
+    white-space: normal;  
+  }
+}
+
+/* -------------------- About Section -------------------- */
+
+.intro {
+  padding: var(--s-5) 0;
+  background: var(--purple);
+  color: #fff;
+  text-align: center;
+}
+
+.intro .headline {
+  margin-top: var(--s-4);
+  margin-bottom: var(--s-4);
+  color: #fff;
+  font-size: clamp(1.8rem, 2.5vw + 1rem, 2.5rem);
+  font-weight: 300;
+  line-height: 1.4;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.intro p {
+  max-width: 800px;
+  margin: 32px auto 0;
+  color: #e7dfee;
+  font-size: 1rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.intro .icons {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: end;
+  flex-wrap: nowrap;
+  margin: 40px auto 32px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.intro .icons img {
+  height: 130px;               
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+  opacity: 0.5;
+}
+
+/* Target the building image specifically (3rd image) */
+.intro .icons img:nth-child(3) {
+  height: 190px;               
+}
+
+.intro .icons svg {
+  width: 120px;
+  height: auto;
+  flex-shrink: 0;
+  color: #fff;
+  opacity: 0.5;
+}
+
+
+@media (max-width: 768px) {
+  .intro .icons {
+    gap: 18px;
+  }
+  
+  .intro .icons img {
+    height: 100px;
+  }
+  
+  .intro .icons img:nth-child(3) {
+    height: 140px;           
+  }
+}
+
+/* -------------------- Villas Section -------------------- */
+
+.villas {
+  padding: var(--s-5) 0;
+  
+}
+
+.villa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 60px;                /* Increased spacing between cards */
+  margin-top: var(--s-3);
+  max-width: 1000px;        
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 40px;          /* Add padding around the entire grid */
+}
+
+.villa-card {
+  text-align: center;
+  max-width: 280px;         
+  margin: 0 auto;
+  padding: 20px;            /* Add internal padding to each card */
+}
+
+.villa-card h3 {
+  margin: 15px 0 8px;
+  color: var(--purple);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.villa-price {
+  color: var(--purple);
+  margin: 4px 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.villa-guests,
+.villa-beds {
+  color: var(--muted);
+  margin: 2px 0;
+  font-size: 0.9rem;
+}
+
+.arch {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--border);
+  border-radius: 999px 999px 0 0;
+  object-fit: cover;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  margin-bottom: 15px;      /* Add space between image and text */
+}
+
+@media (max-width: 1024px) {
+  .villa-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    max-width: 700px;
+  }
+}
+
+@media (max-width: 560px) {
+  .villa-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 350px;
+    padding: 0 20px;
+  }
+}
+
+/* -------------------- Split Feature Section -------------------- */
+
+.split {
+  padding: var(--s-5) 0;
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: stretch;  
+}
+
+.split-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  
+  text-align: center;       
+}
+
+.split-copy h2 {
+  margin: 0 0 24px;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 2.4rem;
+  color: var(--purple);
+}
+
+.split-rule {
+  width: 160px;
+  margin: 10px auto 24px auto;  
+  border: 0;
+  border-top: 2px solid var(--lilac);
+}
+
+.split-copy .lead {
+  margin: 0;
+  text-align: left;  
+}
+
+.split-figure {
+  margin: 0;
+  height: 100%;  /* Takes the full height of the grid row */
+}
+
+.split-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;  /* Fills the entire figure container */
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .split-grid {
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+  
+  .split-figure img {
+    height: 400px;
+  }
+}
+
+/* -------------------- Photo Band Section -------------------- */
+
+.photo-band {
+  width: 100%;
+  padding: 64px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background: #b690aa;
+}
+
+.band-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--s-3);
+}
+
+.band-item {
+  margin: 0;
+}
+
+.band-item img {
+  display: block;
+  width: 578px;
+  height: 525px;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  object-fit: cover;
+  max-width: 100%;
+}
+
+.band-item figcaption {
+  margin-top: 10px;
+  color: #f2eaf0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.band-right {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.band-kicker {
+  max-width: 540px;
+  margin: 0;
+  color: #f2eaf0;
+  text-align: center;
+  justify-self: center;
+}
+
+@media (max-width: 1024px) {
+  .band-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .band-kicker {
+    max-width: 680px;
+  }
+  
+  .band-item img {
+    width: 100%;
+    height: auto;
+  }
+}
+/* -------------------- Offers Section -------------------- */
+
+.offer-section {
+  padding: var(--s-5) 0 var(--s-6);
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+  margin-top: var(--s-3);
+}
+
+.offer {
+  text-align: center;
+}
+
+.offer img {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 8px;
+  /* this icon had to be forced to purple instead of their original blue */
+  filter: invert(14%) sepia(77%) saturate(7472%) hue-rotate(268deg) brightness(85%) contrast(104%);
+}
+
+.offer h3 {
+  margin: 8px 0 6px;
+  color: var(--purple);
+}
+
+.offer p {
+  max-width: 340px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* -------------------- Testimonials Section -------------------- */
+
+.testimonials {
+  margin: var(--s-5) 0 0;
+  padding: var(--s-6) 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--purple);
+  color: #fff;
+}
+
+.testimonials .headline {
+  margin-top: 0;
+  margin-bottom: var(--s-6);
+  color: #fff;
+  font-size: clamp(2rem, 3vw + 1rem, 2.8rem);  
+  font-weight: 400;                             
+}
+
+.t-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(40px, 5vw, 80px);
+  margin-top: 0;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 40px;
+}
+
+blockquote {
+  margin: 0;
+  padding: 30px 20px;
+}
+
+.rule {
+  display: block;
+  width: 120px;                
+  height: 1px;                 
+  margin: 0 0 20px 0;          
+  background: var(--panel-rule);
+}
+
+.t-quote {
+  margin: 0 0 25px;            
+  color: #e8dff0;              
+  font-style: italic;
+  line-height: 1.6;           
+  font-size: 0.9rem;           
+  font-weight: 300;            
+  max-width: 100%;             
+}
+
+.signature {
+  display: block;
+  font-family: "Great Vibes", cursive;
+  font-size: 1.4rem;           
+  margin-top: 15px;            
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+@media (max-width: 1024px) {
+  .t-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px;
+  }
+}
+
+@media (max-width: 700px) {
+  .t-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+    padding: 0 20px;
+  }
+  
+  .t-quote {
+    font-size: 0.85rem;
+  }
+}
+
+/* -------------------- Contact Section -------------------- */
+
+.footer-banner {
+  position: relative;
+  margin-top: 0;
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  overflow: hidden;
+}
+
+.banner-video {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 55vw, 640px);
+  object-fit: cover;
+}
+
+.footer-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  
+  pointer-events: none;
+}
+
+.banner-content {
+  position: absolute;
+  top: clamp(60px, 10vw, 120px);
+  left: 150px;                
+  z-index: 1;
+  max-width: 520px;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 15px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(3rem, 2vw, 1.4rem);
+  font-style: italic;
+  opacity: 0.9;
+}
+
+.display {
+  margin: 0 0 40px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1rem, 2vw + 1rem, 3.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.banner-content address {
+  margin: 0;
+  color: #f3f3f3;
+  font-style: normal;
+  line-height: 1.8;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.banner-content address a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.banner-content address a:hover {
+  text-decoration: underline;
+}
+
+.social-container {
+  position: absolute;
+  bottom: clamp(40px, 8vw, 80px);
+  left: 150px;               
+  z-index: 1;
+}
+
+.social {
+  display: flex;
+  gap: 20px;
+}
+
+.social a {
+  display: block;
+}
+
+.social img {
+  width: 28px;
+  height: 28px;
+  filter: brightness(0) invert(1) !important;  
+  transition: opacity 0.2s;
+}
+
+.social img:hover {
+  opacity: 0.75;
+}
+
+.watermark {
+  position: absolute;
+  right: 100px;              
+  bottom: clamp(30px, 8vw, 60px);
+  z-index: 1;
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.25;
+  color: #fff;
+  text-align: right;
+  opacity: 0.8;
+  font-style: italic;
+}
+
+@media (max-width: 768px) {
+  .banner-content,
+  .social-container {
+    left: 40px;
+  }
+  
+  .watermark {
+    right: 30px;
+  }
+}
+
+/* -------------------- Responsive Media Queries -------------------- */
+
+@media (max-width: 1200px) {
+  .villa-grid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .villa-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .t-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .t-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .intro .icons img {
+    height: 96px;
+  }
+
+  .banner-content {
+    max-width: 85vw;
+  }
+}
+
+@media (max-width: 560px) {
+  .offer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .villa-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-border {
+    padding: var(--s-3);
+  }
+}
