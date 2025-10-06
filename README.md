@@ -6,7 +6,7 @@ Original reference: https://browardvillas.my.canva.site/
 
 Live demo: 
 
-Repo:
+Repo: https://github.com/OOS1/BrowardVilla.git
 
 Overview
 
