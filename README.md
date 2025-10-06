@@ -4,7 +4,7 @@ Re-creation of the Broward Villas website using HTML, CSS, and JavaScript, publi
 
 Original reference: https://browardvillas.my.canva.site/
 
-Live demo: 
+Live demo: https://oos1.github.io/BrowardVilla/
 
 Repo: https://github.com/OOS1/BrowardVilla.git
 
